@@ -5,5 +5,4 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  prune: true
   url: https://stefanprodan.github.io/podinfo
