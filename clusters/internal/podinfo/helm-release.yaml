@@ -11,7 +11,7 @@ spec:
   chart:
     spec:
       chart: podinfo
-      version: 7.9.4 # Последний релиз
+      version: 6.9.4 # Последний релиз
       sourceRef:
         kind: HelmRepository
         name: podinfo
