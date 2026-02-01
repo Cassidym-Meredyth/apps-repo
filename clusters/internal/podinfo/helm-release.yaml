@@ -1,0 +1,26 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 1m
+  targetNamespace: apps # Имя для ns
+  install:
+    createNamespace: true # Пусть сам создает ns
+  chart:
+    spec:
+      chart: podinfo
+      version: 6.9.4 # Последний релиз
+      sourceRef:
+        kind: HelmRepository
+        name: podinfo
+        namespace: flux-system
+  values: # Параметры для podinfo
+    replicaCount: 2
+    resources:
+      limits:
+        memory: 256Mi
+      requests:
+        memory: 128Mi
+        cpu: 100m
